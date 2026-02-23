@@ -1,0 +1,381 @@
+/* ============================================
+   GrowthGarden - Dark Theme & Premium UI
+   ============================================ */
+
+:root {
+  --bg-main: #0f111a;
+  /* Deep dark background */
+  --bg-card: #1a1c26;
+  /* Card background */
+  --bg-card-alt: #232635;
+  /* Lighter dark for sections */
+  --text-primary: #ffffff;
+  /* Pure white text */
+  --text-secondary: #a0a0c0;
+  /* Muted bluish-gray text */
+  --text-hint: #6b7280;
+  /* Darker gray for hints */
+  --accent-green: #00d2ff;
+  /* Cyan growth accent (per image) */
+  --accent-green-light: #4cc9f0;
+  --accent-sun: #ffb703;
+  /* Warm sun yellow */
+  --accent-water: #4361ee;
+  /* Vibrant water blue */
+  --accent-purple: #7209b7;
+  /* Purple for UI highlights */
+  --accent-pink: #f72585;
+  /* Pink for soft highlights */
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition-smooth: all 0.3s ease;
+}
+
+/* --- Global Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.app-header {
+  text-align: left;
+  margin-bottom: 30px;
+  display: none;
+  /* Hide standard header if we want to follow screenshot layout */
+}
+
+/* --- Main Layout Grid --- */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 850px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Card Component --- */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- Math Question Card --- */
+.visual-math-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: var(--bg-card-alt);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.math-symbol {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--text-secondary);
+}
+
+.item-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  min-height: 140px;
+  min-width: 140px;
+}
+
+.item-emoji {
+  font-size: 1.8rem;
+}
+
+.group-count {
+  font-weight: 800;
+  color: #00d2ff;
+  font-size: 1.2rem;
+}
+
+.answer-section {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.answer-input {
+  width: 100px;
+  height: 60px;
+  background: var(--bg-card-alt);
+  border: 2px solid #2d3142;
+  border-radius: var(--radius-md);
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+.answer-input:focus {
+  border-color: #00d2ff;
+}
+
+.submit-btn {
+  height: 60px;
+  padding: 0 40px;
+  background: #00bbf9;
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.feedback {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* --- Garden Visual --- */
+.garden-visual-card {
+  height: 100%;
+}
+
+.garden-scene {
+  background: var(--bg-card-alt);
+  height: 200px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.garden-ground {
+  width: 140%;
+  height: 80px;
+  background: #3c2f2f;
+  border-radius: 50% 50% 0 0;
+  position: absolute;
+  bottom: -40px;
+}
+
+.plant-emoji {
+  font-size: 5rem;
+  z-index: 2;
+  transition: all 0.5s ease;
+}
+
+/* --- Progress Card & Sidebar --- */
+.progress-bar-wrapper {
+  margin-bottom: 15px;
+}
+
+.progress-bar-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.progress-bar-track {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+
+.progress-bar-fill.sunlight {
+  background: #ffb703;
+}
+
+.progress-bar-fill.water {
+  background: #4361ee;
+}
+
+.progress-bar-fill.growth {
+  background: #4cc9f0;
+}
+
+.name-input-section {
+  margin-top: 24px;
+  margin-bottom: 20px;
+}
+
+.name-input {
+  width: 100%;
+  height: 48px;
+  background: var(--bg-card-alt);
+  border: 1px solid #2d3142;
+  border-radius: 8px;
+  color: white;
+  padding: 0 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.stat-item {
+  background: var(--bg-card-alt);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #00d2ff;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reset-inline-btn {
+  background: #3a1c1c;
+  color: #ff5e5e;
+  border: 1px solid #5a2c2c;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+.certificate-btn {
+  width: 100%;
+  height: 40px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-weight: 800;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* --- Bottom Section & Chart --- */
+.chart-container {
+  height: 300px;
+  margin-top: 20px;
+}
+
+/* Animations */
+@keyframes growPulse {
+  0% {
+    transform: scale(0.8);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.growth-animate {
+  animation: growPulse 0.5s ease;
+}
+
+.float-gentle {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
